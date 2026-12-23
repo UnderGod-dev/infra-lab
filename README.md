@@ -8,6 +8,7 @@ Started: December 2026 · Weekly notes in [`journal/`](./journal/)
 - [SSH lockout and service recovery](./01-linux-administration/ssh-lockout.md)
 - [Corrupt fstab and boot recovery](./01-linux-administration/fstab-recovery.md)
 - [Shared team directory: permissions, sticky bit, and ACLs](./01-linux-administration/permissions-acl.md)
+- [Custom systemd service, timer, and journalctl failure analysis](./01-linux-administration/systemd-timer.md)
 
 ## Phases
 
