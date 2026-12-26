@@ -25,3 +25,15 @@ A running reference of operational differences observed across Debian-based (**U
 | **Repo configuration path** | `/etc/apt/sources.list.d/*.list` | `/etc/yum.repos.d/*.repo` |
 | **Generate local repo index** | `dpkg-scanpackages . /dev/null \| gzip -9c > Packages.gz` | `createrepo_c /path/to/rpms` |
 | **Install from single repo** | `sudo apt -o Dir::Etc::sourcelist="sources.list.d/local.list" update` | `sudo dnf --disablerepo="*" --enablerepo="<repo-id>" install -y <pkg>` |
+
+## Networking, DNS & Packet Inspection
+
+| Task | Ubuntu Server | Rocky Linux |
+| :--- | :--- | :--- |
+| **Show interfaces & IPs** | `ip -br a` | `ip -br a` |
+| **Show routing table** | `ip route show` | `ip route show` |
+| **List listening TCP/UDP ports** | `ss -tulnp` | `ss -tulnp` |
+| **Network configuration tool** | `netplan` (`/etc/netplan/*.yaml`) | `nmcli` (`/etc/NetworkManager/system-connections/`) |
+| **Apply network changes** | `sudo netplan apply` | `sudo nmcli con up <conn-name>` |
+| **Query DNS A record** | `dig +short example.com A` | `dig +short example.com A` |
+| **Capture packets on interface** | `sudo tcpdump -i ens160 -nn 'port 53 or port 443'` | `sudo tcpdump -i ens160 -nn 'port 53 or port 443'` |
