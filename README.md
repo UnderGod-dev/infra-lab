@@ -10,6 +10,7 @@ Started: December 2026 · Weekly notes in [`journal/`](./journal/)
 - [Shared team directory: permissions, sticky bit, and ACLs](./01-linux-administration/permissions-acl.md)
 - [Custom systemd service, timer, and journalctl failure analysis](./01-linux-administration/systemd-timer.md)
 - [Virtual disks, LVM, fstab mounts, and live volume expansion](./01-linux-administration/lvm-storage.md)
+- [Package management (apt vs. dnf) and local HTTP repository mirror](./01-linux-administration/package-management.md)
 
 ## Phases
 

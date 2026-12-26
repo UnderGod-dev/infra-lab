@@ -11,3 +11,17 @@ A running reference of operational differences observed across Debian-based (**U
 | **Emergency Mode (`sulogin`)** | Drops to root shell with Enter when `root` has no password | Locks console (`root account is locked`) unless a `root` password is set or bypassed via GRUB (`init=/bin/bash` / `rd.break`) |
 | **Package Manager** | `apt` | `dnf` |
 | **Network Configuration** | Netplan (`/etc/netplan/*.yaml`) | NetworkManager (`nmcli` / `/etc/NetworkManager/system-connections/`) |
+
+## Package Management & Local Repositories
+
+| Task | Ubuntu (`apt` / `dpkg`) | Rocky Linux (`dnf` / `rpm`) |
+| :--- | :--- | :--- |
+| **Refresh repo metadata** | `sudo apt update` | `sudo dnf makecache` |
+| **Install package** | `sudo apt install -y <pkg>` | `sudo dnf install -y <pkg>` |
+| **Remove package** | `sudo apt remove -y <pkg>` | `sudo dnf remove -y <pkg>` |
+| **List files in package** | `dpkg -L <pkg>` | `rpm -ql <pkg>` |
+| **Find package owning a file** | `dpkg -S /usr/bin/ls` | `dnf provides /usr/bin/ls` |
+| **Clean package cache** | `sudo apt clean` | `sudo dnf clean all` |
+| **Repo configuration path** | `/etc/apt/sources.list.d/*.list` | `/etc/yum.repos.d/*.repo` |
+| **Generate local repo index** | `dpkg-scanpackages . /dev/null \| gzip -9c > Packages.gz` | `createrepo_c /path/to/rpms` |
+| **Install from single repo** | `sudo apt -o Dir::Etc::sourcelist="sources.list.d/local.list" update` | `sudo dnf --disablerepo="*" --enablerepo="<repo-id>" install -y <pkg>` |
